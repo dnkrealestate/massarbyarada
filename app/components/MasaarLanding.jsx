@@ -1074,16 +1074,6 @@ function Footer() {
                   Terms &amp; Conditions
                 </Link>
               </li>
-              <li>
-                <a
-                  href="https://www.dnkre.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-white/65 hover:text-[#C49A5B] transition-colors"
-                >
-                  DNK Main Website
-                </a>
-              </li>
             </ul>
           </div>
 
