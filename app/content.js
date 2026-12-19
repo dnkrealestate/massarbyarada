@@ -168,10 +168,12 @@ export const GALLERY_ITEMS = [
 ];
 
 export const LOCATION_TIMES = [
-  { time: "2 Mins", place: "Tilal City & Tilal Mall", note: "Retail, dining & green leisure next door in Sharjah" },
-  { time: "2 Mins", place: "Sharjah Grand Mosque & E611", note: "Direct access to Emirates Road & Khorfakkan Road" },
-  { time: "15 Mins", place: "University City Sharjah", note: "Leading Sharjah schools & university campuses" },
-  { time: "15 Mins", place: "Sharjah International Airport", note: "Convenient Sharjah aviation & travel access" },
+  { time: "2 Minutes", place: "From Tilal Mall & Sharjah Mosque", note: "Retail, dining & landmark mosque minutes away" },
+  { time: "2 Mins", place: "From Sharjah Botanical Garden & Sharjah Convention Center", note: "Civic, exhibition & green attractions nearby" },
+  { time: "15 Mins", place: "From Sharjah International Airport Free Zone (SAIF)", note: "Convenient aviation & business hub connectivity" },
+  { time: "20 Mins", place: "From Dubai International Airport & Sharjah Corniche", note: "Seamless airport travel & waterfront leisure" },
+  { time: "20 Mins", place: "From Aljada", note: "Quick access to dining, retail & entertainment hubs" },
+  { time: "Easy Access", place: "To Emirates Road, Mleiha Road & Khorfakkan Road", note: "Direct major highway links across the Emirates" },
 ];
 
 export const FAQ_ITEMS = [

@@ -59,7 +59,6 @@ const SOCIALS = [
   { Icon: FaYoutube, href: "https://www.youtube.com/channel/UCKH7d3Sx2dkfb4pEXXaMpFA", label: "YouTube" },
 ];
 
-const formatAed = (val) => `AED ${Math.round(val).toLocaleString("en-US")}`;
 const waHref = `https://wa.me/${PHONE.replace("+", "")}?text=${encodeURIComponent(WHATSAPP_TEXT)}`;
 
 function SectionHeader({ eyebrow, title, subtitle, light = false, center = false }) {
@@ -535,12 +534,7 @@ function ResidencesSection({ onOpenModal, unlocked }) {
 
 function PaymentPlanSection({ onOpenModal }) {
   const [selectedTierId, setSelectedTierId] = useState(UNIT_TIERS[0].id);
-  const [estimatedPrice, setEstimatedPrice] = useState(2_000_000);
   const selectedTier = UNIT_TIERS.find((u) => u.id === selectedTierId) || UNIT_TIERS[0];
-
-  const bookingAmt = estimatedPrice * 0.05;
-  const constructionAmt = estimatedPrice * 0.25;
-  const handoverAmt = estimatedPrice * 0.7;
 
   return (
     <section id="payment-plan" className="bg-[#0B1D16] text-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-20">
@@ -573,16 +567,16 @@ function PaymentPlanSection({ onOpenModal }) {
             </div>
           </div>
 
-          {/* Interactive Payment Calculator */}
+          {/* Simple Milestone Breakdown Card */}
           <div className="rounded-3xl border border-[#C49A5B]/30 bg-[#112A20] p-6 sm:p-8 shadow-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C49A5B] mb-2">
-              Interactive Payment Estimator
+              30 / 70 Milestone Summary
             </p>
             <h3 className="masaar-card-title text-white mb-4">
               Calculate Your Milestone Breakdown
             </h3>
 
-            <div className="flex flex-wrap gap-2 mb-5">
+            <div className="flex flex-wrap gap-2 mb-6">
               {UNIT_TIERS.map((tier) => (
                 <button
                   key={tier.id}
@@ -599,44 +593,30 @@ function PaymentPlanSection({ onOpenModal }) {
               ))}
             </div>
 
-            <div className="mb-5">
-              <div className="flex items-center justify-between text-xs text-white/75 mb-2">
-                <span>Selected Unit Size: <strong className="text-white">{selectedTier.area}</strong></span>
-                <span className="text-[#C49A5B] font-semibold">Ask For Latest Unit Price</span>
-              </div>
-              <label htmlFor="masaar-price-slider" className="block text-[11px] uppercase tracking-wider text-white/55 mb-1.5">
-                Adjust Sample Property Value (From AED 2M)
-              </label>
-              <input
-                id="masaar-price-slider"
-                type="range"
-                min={2000000}
-                max={7000000}
-                step={100000}
-                value={estimatedPrice}
-                onChange={(e) => setEstimatedPrice(Number(e.target.value))}
-                className="w-full accent-[#C49A5B] cursor-pointer"
-              />
-            </div>
-
             <div className="rounded-2xl bg-[#07140F] border border-white/10 p-5 mb-6 space-y-3.5">
-              <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                <span className="text-xs uppercase tracking-wider text-white/60">Sample Property Value</span>
-                <span className="text-xl font-extrabold text-[#C49A5B] tabular-nums">
-                  {formatAed(estimatedPrice)}
-                </span>
+              <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/10">
+                <div>
+                  <span className="block text-xs uppercase tracking-wider text-white/60">Selected Unit</span>
+                  <span className="text-sm font-bold text-white">{selectedTier.title} · {selectedTier.area}</span>
+                </div>
+                <div className="text-right">
+                  <span className="block text-[11px] uppercase tracking-wider text-white/55">Unit Price</span>
+                  <span className="text-base font-extrabold text-[#C49A5B]">
+                    {selectedTier.priceLabel}
+                  </span>
+                </div>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-white/75">5% Booking Deposit</span>
-                <span className="font-bold text-white tabular-nums">{formatAed(bookingAmt)}</span>
+                <span className="text-white/75">On Booking</span>
+                <span className="font-bold text-white tabular-nums">5%</span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-white/75">25% During Construction</span>
-                <span className="font-bold text-white tabular-nums">{formatAed(constructionAmt)}</span>
+                <span className="text-white/75">During Construction</span>
+                <span className="font-bold text-white tabular-nums">25%</span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-white/75">70% On Handover</span>
-                <span className="font-bold text-[#4ADE80] tabular-nums">{formatAed(handoverAmt)}</span>
+                <span className="text-white/75">On Handover</span>
+                <span className="font-bold text-[#4ADE80] tabular-nums">70%</span>
               </div>
             </div>
 
@@ -644,15 +624,15 @@ function PaymentPlanSection({ onOpenModal }) {
               type="button"
               onClick={() =>
                 onOpenModal({
-                  title: `Request Official Payment Schedule (${selectedTier.title})`,
+                  title: `Ask For Price & Payment Schedule (${selectedTier.title})`,
                   unit: selectedTier.title,
                   document: `30/70 Payment Schedule - ${selectedTier.title}`,
-                  submitLabel: "Send My Payment Schedule",
+                  submitLabel: "Ask For Price & Payment Plan",
                 })
               }
               className="w-full rounded-xl bg-gradient-to-r from-[#C49A5B] to-[#D4AE72] hover:brightness-105 text-[#0B1D16] font-bold py-3.5 px-6 text-sm transition-all flex items-center justify-center gap-2"
             >
-              Request Personalized Payment Schedule <IoArrowForward />
+              Ask For Price &amp; Payment Schedule <IoArrowForward />
             </button>
           </div>
         </div>
@@ -856,9 +836,9 @@ function LocationSection({ onOpenModal }) {
       <div className="max-w-[1320px] mx-auto grid lg:grid-cols-2 gap-10 items-center">
         <div>
           <SectionHeader
-            eyebrow="Strategic Connectivity"
+            eyebrow="Connectivity"
             title="Al Ruwaidat Suburb, Sharjah"
-            subtitle="Positioned near Tilal City with direct access to Emirates Road (E611) and Khorfakkan Road, Masaar 3 connects woodland serenity with Sharjah's key retail, education, and aviation hubs."
+            subtitle="Easy access to Emirates Road, Mleiha Road & Khorfakkan Road, connecting woodland tranquility with Sharjah's major shopping, airport, and civic landmarks."
           />
 
           <div className="grid sm:grid-cols-2 gap-4 mt-8 mb-8">
