@@ -227,7 +227,7 @@ function Hero({ onOpenModal, onLeadSuccess }) {
       <div className="absolute inset-0">
         <Image
           src={IMAGES.heroDesktop}
-          alt="Masaar 3 by Arada forest townhouses and villas in Sharjah (Artist's Impression)"
+          alt="Masaar 3 by Arada forest townhouses and villas in Sharjah"
           fill
           priority
           sizes="100vw"
@@ -235,9 +235,6 @@ function Hero({ onOpenModal, onLeadSuccess }) {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#07140F]/90 via-[#07140F]/55 to-[#07140F]/45" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#07140F] via-transparent to-[#07140F]/45" />
-        <span className="hidden sm:inline-block absolute bottom-4 left-4 z-10 rounded-full bg-black/55 backdrop-blur-sm border border-white/15 px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-white/75">
-          Artist&apos;s Impression
-        </span>
       </div>
 
       <div className="relative z-10 w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -428,9 +425,6 @@ function ResidencesSection({ onOpenModal, unlocked }) {
                 <span className="absolute top-3.5 left-3.5 rounded-full bg-[#0B1D16]/90 backdrop-blur-md text-[#C49A5B] px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
                   {unit.badge}
                 </span>
-                <span className="absolute top-3.5 right-3.5 rounded-full bg-black/55 backdrop-blur-sm border border-white/15 text-white/80 px-2.5 py-0.5 text-[10px] font-medium">
-                  Artist&apos;s Impression
-                </span>
                 <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between text-white">
                   <div>
                     <p className="text-[11px] text-white/75 uppercase tracking-wider mb-0">Built-up Area</p>
@@ -526,7 +520,7 @@ function ResidencesSection({ onOpenModal, unlocked }) {
         </div>
 
         <p className="text-xs text-[#141A17]/55 mt-6 mb-0 text-center">
-          *2-bedroom townhouses at Masaar 3 start from AED 2M. Exact pricing across phases varies by plot size, view, and availability. All architectural images are Artist&apos;s Impressions.
+          *2-bedroom townhouses at Masaar 3 start from AED 2M. Exact pricing across phases varies by plot size, view, and availability.
         </p>
       </div>
     </section>
@@ -674,16 +668,13 @@ function AmenitiesSection({ onOpenModal }) {
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <Image
                   src={item.image}
-                  alt={`${item.title} — Masaar 3 by Arada (Artist's Impression)`}
+                  alt={`${item.title} — Masaar 3 by Arada`}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <span className="absolute top-3.5 left-3.5 rounded-full bg-white/90 backdrop-blur-sm text-[#0B1D16] px-3 py-1 text-[10px] font-bold uppercase tracking-wider">
                   {item.tag}
-                </span>
-                <span className="absolute top-3.5 right-3.5 rounded-full bg-black/55 backdrop-blur-sm border border-white/15 text-white/85 px-2.5 py-0.5 text-[10px] font-medium">
-                  Artist&apos;s Impression
                 </span>
               </div>
               <div className="p-6">
@@ -718,7 +709,7 @@ function GallerySection({ onOpenModal }) {
     <section id="gallery" className="bg-[#F5F3EE] py-16 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-20">
       <div className="max-w-[1320px] mx-auto">
         <SectionHeader
-          eyebrow="Architectural Preview · Artist's Impressions"
+          eyebrow="Architectural Preview"
           title="Inside Masaar 3 by Arada"
           subtitle="Click any render to inspect full-screen architectural details, sunlit interiors, and forested surroundings."
           center
@@ -734,15 +725,12 @@ function GallerySection({ onOpenModal }) {
             >
               <Image
                 src={item.src}
-                alt={`${item.alt} (Artist's Impression)`}
+                alt={item.alt}
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-              <span className="absolute top-3 right-3 rounded-full bg-black/55 backdrop-blur-sm border border-white/15 px-2.5 py-0.5 text-[10px] font-medium text-white/85">
-                Artist&apos;s Impression
-              </span>
               <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-white">
                 <span className="text-sm font-semibold">{item.label}</span>
                 <span className="w-8 h-8 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center group-hover:bg-[#C49A5B] group-hover:text-[#0B1D16] transition-colors">
@@ -815,7 +803,7 @@ function GallerySection({ onOpenModal }) {
               className="object-contain"
             />
             <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/70 border border-white/15 px-4 py-1 text-xs text-white/85 whitespace-nowrap">
-              {GALLERY_ITEMS[lightboxIdx].label} · Artist&apos;s Impression
+              {GALLERY_ITEMS[lightboxIdx].label}
             </div>
           </div>
           <button
@@ -1139,7 +1127,7 @@ function Footer() {
 
         <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40 md:pr-20">
           <p className="mb-0 text-center sm:text-left">
-            &copy; {year} DNK Real Estate. All rights reserved. All illustrative renders are Artist&apos;s Impressions.
+            &copy; {year} DNK Real Estate. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
             <Link href="/privacy-policy" className="hover:text-[#C49A5B] transition-colors">

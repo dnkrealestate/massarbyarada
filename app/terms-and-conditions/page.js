@@ -50,9 +50,9 @@ export default function TermsAndConditionsPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-white mb-2">4. Illustrative Images (Artist&apos;s Impressions)</h2>
+            <h2 className="text-lg font-semibold text-white mb-2">4. Illustrative Images &amp; Renders</h2>
             <p>
-              All architectural renders, masterplan visuals, amenities, landscaping, and interior photographs displayed on this website are Artist&apos;s Impressions presented for illustrative purposes only and may differ from final delivered specifications.
+              All architectural renders, masterplan visuals, amenities, landscaping, and interior photographs displayed on this website are presented for illustrative purposes only and may differ from final delivered specifications.
             </p>
           </section>
 
