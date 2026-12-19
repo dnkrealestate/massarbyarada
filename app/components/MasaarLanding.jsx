@@ -271,7 +271,7 @@ function Hero({ onOpenModal, onLeadSuccess }) {
               transition={{ duration: 0.7, delay: 0.16 }}
               className="text-white/80 text-base sm:text-lg max-w-xl leading-relaxed mb-6"
             >
-              Discover 2, 3 &amp; 4-bedroom townhouses and 4 &amp; 5-bedroom standalone forest villas starting from{" "}
+              Discover 3 &amp; 4-bedroom townhouses and 4 &amp; 5-bedroom standalone forest villas starting from{" "}
               <strong className="text-[#C49A5B] font-semibold">AED 2M</strong>, nestled among{" "}
               <strong className="text-white font-semibold">100,000+ trees</strong> with a swimmable forest lagoon and smart-home luxury in Sharjah.
             </motion.p>
@@ -388,7 +388,7 @@ function ResidencesSection({ onOpenModal, unlocked }) {
           <div className="inline-flex flex-wrap gap-1.5 rounded-2xl bg-[#E8E4DA] p-1.5 self-start">
             {[
               { id: "all", label: "All Residences" },
-              { id: "townhouse", label: "Townhouses (2–4 BR)" },
+              { id: "townhouse", label: "Townhouses (3–4 BR)" },
               { id: "villa", label: "Forest Villas (4–5 BR)" },
             ].map((tab) => (
               <button
@@ -431,7 +431,7 @@ function ResidencesSection({ onOpenModal, unlocked }) {
                     <p className="text-sm font-bold mb-0 text-white">{unit.area}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-[11px] text-white/75 uppercase tracking-wider mb-0">Starting From</p>
+                    <p className="text-[11px] text-white/75 uppercase tracking-wider mb-0">Pricing</p>
                     <p className="text-base font-extrabold text-[#C49A5B] mb-0">
                       {unit.priceLabel}
                     </p>
@@ -455,22 +455,28 @@ function ResidencesSection({ onOpenModal, unlocked }) {
                   </ul>
                 </div>
 
-                <div className="pt-4 border-t border-[#141A17]/10 flex items-center justify-between gap-3">
+                <div className="pt-4 border-t border-[#141A17]/10 grid grid-cols-2 gap-2.5">
                   <button
                     type="button"
                     onClick={() =>
                       onOpenModal({
-                        title: `Floor Plans & Pricing — ${unit.title}`,
-                        unit: unit.title.replace("Forest ", "").replace("Signature ", "").replace("End ", ""),
-                        document: `${unit.title} Floor Plans & Price Sheet`,
-                        submitLabel: unlocked ? `Send ${unit.title} Brochure` : "Unlock Exact Unit Price",
+                        title: `Ask For Price & Floor Plans — ${unit.title}`,
+                        unit: unit.title,
+                        document: `${unit.title} Price & Floor Plans`,
+                        submitLabel: unlocked ? `Send ${unit.title} Details` : "Ask For Price",
                       })
                     }
-                    className="w-full rounded-xl bg-[#0B1D16] hover:bg-[#1B4332] text-white font-semibold py-3 px-4 text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
+                    className="rounded-xl bg-[#0B1D16] hover:bg-[#1B4332] text-white font-semibold py-3 px-3 text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5"
                   >
-                    {unlocked ? <FaLockOpen className="text-[#C49A5B]" /> : <FaLock className="text-[#C49A5B]" />}
-                    {unlocked ? "Get Floor Plan & Availability" : "Unlock Unit Price & Floor Plan"}
+                    {unlocked ? <FaLockOpen className="text-[#C49A5B] flex-shrink-0" /> : <FaLock className="text-[#C49A5B] flex-shrink-0" />}
+                    <span>Ask For Price</span>
                   </button>
+                  <a
+                    href="#payment-plan"
+                    className="rounded-xl border border-[#0B1D16]/20 hover:border-[#0B1D16] bg-[#F5F3EE] hover:bg-[#E8E4DA] text-[#0B1D16] font-semibold py-3 px-3 text-xs uppercase tracking-wider transition-colors flex items-center justify-center text-center"
+                  >
+                    View Payment Plan
+                  </a>
                 </div>
               </div>
             </div>
@@ -520,7 +526,7 @@ function ResidencesSection({ onOpenModal, unlocked }) {
         </div>
 
         <p className="text-xs text-[#141A17]/55 mt-6 mb-0 text-center">
-          *2-bedroom townhouses at Masaar 3 start from AED 2M. Exact pricing across phases varies by plot size, view, and availability.
+          *Townhouses and villas at Masaar 3 start from AED 2M. Exact pricing across phases and corner/end layouts varies by unit type, plot size, and availability.
         </p>
       </div>
     </section>
@@ -529,11 +535,12 @@ function ResidencesSection({ onOpenModal, unlocked }) {
 
 function PaymentPlanSection({ onOpenModal }) {
   const [selectedTierId, setSelectedTierId] = useState(UNIT_TIERS[0].id);
+  const [estimatedPrice, setEstimatedPrice] = useState(2_000_000);
   const selectedTier = UNIT_TIERS.find((u) => u.id === selectedTierId) || UNIT_TIERS[0];
 
-  const bookingAmt = selectedTier.priceAed * 0.05;
-  const constructionAmt = selectedTier.priceAed * 0.25;
-  const handoverAmt = selectedTier.priceAed * 0.7;
+  const bookingAmt = estimatedPrice * 0.05;
+  const constructionAmt = estimatedPrice * 0.25;
+  const handoverAmt = estimatedPrice * 0.7;
 
   return (
     <section id="payment-plan" className="bg-[#0B1D16] text-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-20">
@@ -575,7 +582,7 @@ function PaymentPlanSection({ onOpenModal }) {
               Calculate Your Milestone Breakdown
             </h3>
 
-            <div className="flex flex-wrap gap-2 mb-6">
+            <div className="flex flex-wrap gap-2 mb-5">
               {UNIT_TIERS.map((tier) => (
                 <button
                   key={tier.id}
@@ -587,16 +594,36 @@ function PaymentPlanSection({ onOpenModal }) {
                       : "border-white/15 bg-white/[0.04] text-white/80 hover:border-white/35"
                   }`}
                 >
-                  {tier.title.replace("Standalone ", "").replace("Signature ", "")}
+                  {tier.title}
                 </button>
               ))}
             </div>
 
+            <div className="mb-5">
+              <div className="flex items-center justify-between text-xs text-white/75 mb-2">
+                <span>Selected Unit Size: <strong className="text-white">{selectedTier.area}</strong></span>
+                <span className="text-[#C49A5B] font-semibold">Ask For Latest Unit Price</span>
+              </div>
+              <label htmlFor="masaar-price-slider" className="block text-[11px] uppercase tracking-wider text-white/55 mb-1.5">
+                Adjust Sample Property Value (From AED 2M)
+              </label>
+              <input
+                id="masaar-price-slider"
+                type="range"
+                min={2000000}
+                max={7000000}
+                step={100000}
+                value={estimatedPrice}
+                onChange={(e) => setEstimatedPrice(Number(e.target.value))}
+                className="w-full accent-[#C49A5B] cursor-pointer"
+              />
+            </div>
+
             <div className="rounded-2xl bg-[#07140F] border border-white/10 p-5 mb-6 space-y-3.5">
               <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                <span className="text-xs uppercase tracking-wider text-white/60">Estimated Home Price</span>
+                <span className="text-xs uppercase tracking-wider text-white/60">Sample Property Value</span>
                 <span className="text-xl font-extrabold text-[#C49A5B] tabular-nums">
-                  {formatAed(selectedTier.priceAed)}
+                  {formatAed(estimatedPrice)}
                 </span>
               </div>
               <div className="flex items-center justify-between text-sm">

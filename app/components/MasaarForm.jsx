@@ -12,9 +12,9 @@ import { useGclid } from "@/app/hooks/useGclid";
 import { PHONE, WHATSAPP_TEXT } from "../content";
 
 const UNIT_CHOICES = [
-  "2 BR Townhouse",
-  "3 BR Townhouse",
-  "4 BR Townhouse",
+  "3 BR Townhouses (Corner/End)",
+  "4 BR Townhouses",
+  "4 BR Townhouses (Corner/End)",
   "4 BR Villa",
   "5 BR Villa",
 ];

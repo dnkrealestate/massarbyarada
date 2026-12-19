@@ -78,7 +78,7 @@ const productSchema = {
   "@type": "Product",
   name: "Masaar 3 by Arada",
   description:
-    "Master-planned forest residential community by Arada in Al Ruwaidat Suburb, Sharjah, featuring 2, 3, and 4-bedroom townhouses and 4 and 5-bedroom villas starting from AED 2M.",
+    "Master-planned forest residential community by Arada in Al Ruwaidat Suburb, Sharjah, featuring 3 and 4-bedroom townhouses and 4 and 5-bedroom villas starting from AED 2M.",
   url: SITE_URL,
   image: IMAGES.heroDesktop,
   brand: {
@@ -86,7 +86,7 @@ const productSchema = {
     name: "Arada",
   },
   additionalProperty: [
-    { "@type": "PropertyValue", name: "Unit Types", value: "2-4 BR Townhouses & 4-5 BR Villas" },
+    { "@type": "PropertyValue", name: "Unit Types", value: "3-4 BR Townhouses & 4-5 BR Villas" },
     { "@type": "PropertyValue", name: "Payment Plan", value: "30/70, 5% Down Payment" },
     { "@type": "PropertyValue", name: "Location", value: "Al Ruwaidat Suburb, Sharjah, UAE" },
   ],
