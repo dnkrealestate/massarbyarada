@@ -79,7 +79,7 @@ export default function MasaarForm({
     try {
       const comments = [
         ...extraFields,
-        "Source: Masaar by Arada Landing Page (Starting AED 1.9M)",
+        "Source: Masaar 3 by Arada Landing Page (Starting AED 2M)",
         ...(gclid ? [`GCLID: ${gclid}`] : []),
       ];
       const res = await fetch("https://crm.dnkre.com/rest/1/tu18jyuvffebb7mc/crm.lead.add.json", {
@@ -87,11 +87,11 @@ export default function MasaarForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fields: {
-            TITLE: "Masaar by Arada Sharjah - Website Lead",
+            TITLE: "Masaar 3 by Arada Sharjah - Website Lead",
             NAME: fullName.trim(),
             PHONE: [{ VALUE: phoneNumber, VALUE_TYPE: "WORK" }],
             EMAIL: [{ VALUE: email.trim(), VALUE_TYPE: "WORK" }],
-            ADDRESS_CITY: extraFields.length ? extraFields.join(" | ") : "Masaar General Enquiry",
+            ADDRESS_CITY: extraFields.length ? extraFields.join(" | ") : "Masaar 3 General Enquiry",
             COMMENTS: comments.join(" | "),
           },
         }),
@@ -108,7 +108,7 @@ export default function MasaarForm({
     if (loading || !validate()) return;
     setLoading(true);
 
-    track("Masaar Arada Lead Submitted", {
+    track("Masaar 3 Arada Lead Submitted", {
       name: fullName,
       phone: phoneNumber,
       email,
@@ -124,7 +124,7 @@ export default function MasaarForm({
           fullName: fullName.trim(),
           email: email.trim(),
           phoneNumber,
-          city: extraFields.length ? extraFields.join(" | ") : "Masaar General Enquiry",
+          city: extraFields.length ? extraFields.join(" | ") : "Masaar 3 General Enquiry",
           gclid,
         }),
         addLeadToBitrix(extraFields),
@@ -150,7 +150,7 @@ export default function MasaarForm({
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
           event: "contact_form_submitted",
-          form_name: "Masaar by Arada Lead Form",
+          form_name: "Masaar 3 by Arada Lead Form",
           user_name: fullName.trim(),
           user_email: email.trim(),
           user_phone: phoneNumber,
@@ -161,7 +161,7 @@ export default function MasaarForm({
 
       Swal.fire({
         title: `Thank you, ${fullName.trim()}!`,
-        html: `<p style="margin:0;color:#4B5563;">Our Masaar specialist advisor will send you the ${
+        html: `<p style="margin:0;color:#4B5563;">Our Masaar 3 specialist advisor will send you the ${
           defaultDocument ? defaultDocument.toLowerCase() : "official price list & floor plans"
         } shortly. This is an enquiry, not a reservation or payment.</p>`,
         icon: "success",
@@ -351,6 +351,18 @@ export default function MasaarForm({
           <FaWhatsapp className="text-sm" /> Instant WhatsApp
         </a>
       </div>
+
+      <p className={`text-[10px] leading-relaxed mb-0 ${isLight ? "text-[#141A17]/50" : "text-white/45"}`}>
+        By submitting, you agree to our{" "}
+        <a href="/privacy-policy" className="underline hover:opacity-80">
+          Privacy Policy
+        </a>{" "}
+        &amp;{" "}
+        <a href="/terms-and-conditions" className="underline hover:opacity-80">
+          Terms &amp; Conditions
+        </a>
+        .
+      </p>
     </form>
   );
 }

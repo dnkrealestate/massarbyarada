@@ -22,36 +22,36 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.dnkre.com/masaar";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.aradaproperties.ae";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Masaar by Arada | Forest Townhouses & Villas from AED 1.9M",
+  title: "Masaar 3 Sharjah | Arada Townhouses & Villas from AED 2M",
   description:
-    "Explore Masaar by Arada in Sharjah — 2 to 5-bedroom forested townhouses and villas starting from AED 1.9M. 5% down payment, 40/60 plan, 50,000+ trees, swimmable lagoon. Register with DNK Real Estate.",
+    "Discover Masaar 3 by Arada in Sharjah. Explore luxury townhouses and villas, payment plans, prices and availability. Request floor plans today.",
   keywords:
-    "Masaar by Arada, Masaar Sharjah, Masaar Villas, Masaar Townhouses, Masaar 3 Arada, Arada Sharjah properties, Masaar payment plan, Masaar starting price AED 1.9M",
+    "Masaar 3 Sharjah, Masaar 3 by Arada, Arada Sharjah properties, Masaar 3 townhouses, Masaar 3 villas, Masaar 3 payment plan 30/70, Al Ruwaidat Suburb Sharjah, Masaar 3 price AED 2M",
   openGraph: {
-    title: "Masaar by Arada | Forest Townhouses & Villas from AED 1.9M",
+    title: "Masaar 3 Sharjah | Arada Townhouses & Villas from AED 2M",
     description:
-      "2–5BR forested townhouses & villas by Arada starting from AED 1.9M with 5% booking and 40/60 payment plan. Unlock floor plans and live unit availability.",
+      "Discover Masaar 3 by Arada in Sharjah. Explore luxury townhouses and villas, payment plans, prices and availability. Request floor plans today.",
     url: SITE_URL,
-    siteName: "Masaar by Arada",
+    siteName: "Masaar 3 by Arada",
     type: "website",
     images: [
       {
         url: IMAGES.heroDesktop,
         width: 1200,
         height: 630,
-        alt: "Masaar by Arada forested townhouse and villa community in Sharjah",
+        alt: "Masaar 3 by Arada forested townhouse and villa community in Sharjah (Artist's Impression)",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Masaar by Arada | Starting AED 1.9M",
+    title: "Masaar 3 Sharjah | Arada Townhouses & Villas from AED 2M",
     description:
-      "2–5BR forest townhouses and villas in Sharjah with 5% down payment and 40/60 plan.",
+      "Discover Masaar 3 by Arada in Sharjah. Explore luxury townhouses and villas, payment plans, prices and availability. Request floor plans today.",
     images: [IMAGES.heroDesktop],
   },
   alternates: {
@@ -76,9 +76,9 @@ export const metadata = {
 const productSchema = {
   "@context": "https://schema.org",
   "@type": "Product",
-  name: "Masaar by Arada",
+  name: "Masaar 3 by Arada",
   description:
-    "Master-planned forest residential community by Arada in Al Suyoh, Sharjah, featuring 2, 3, and 4-bedroom townhouses and 4 and 5-bedroom villas starting from AED 1.9M.",
+    "Master-planned forest residential community by Arada in Al Ruwaidat Suburb, Sharjah, featuring 2, 3, and 4-bedroom townhouses and 4 and 5-bedroom villas starting from AED 2M.",
   url: SITE_URL,
   image: IMAGES.heroDesktop,
   brand: {
@@ -87,12 +87,12 @@ const productSchema = {
   },
   additionalProperty: [
     { "@type": "PropertyValue", name: "Unit Types", value: "2-4 BR Townhouses & 4-5 BR Villas" },
-    { "@type": "PropertyValue", name: "Payment Plan", value: "40/60, 5% Down Payment" },
-    { "@type": "PropertyValue", name: "Ownership", value: "100% Freehold" },
+    { "@type": "PropertyValue", name: "Payment Plan", value: "30/70, 5% Down Payment" },
+    { "@type": "PropertyValue", name: "Location", value: "Al Ruwaidat Suburb, Sharjah, UAE" },
   ],
   offers: {
     "@type": "Offer",
-    price: "1900000",
+    price: "2000000",
     priceCurrency: "AED",
     availability: "https://schema.org/InStock",
     url: SITE_URL,

@@ -41,7 +41,7 @@ import {
 } from "../content";
 import { gtagSendEvent } from "@/utils/gtagSendEvent";
 
-const UNLOCK_KEY = "masaar_lead_unlocked";
+const UNLOCK_KEY = "masaar3_lead_unlocked";
 
 const NAV_LINKS = [
   { label: "Residences", id: "residences" },
@@ -212,7 +212,7 @@ function Header({ onOpenModal }) {
             }}
             className="w-full mt-3 rounded-xl bg-gradient-to-r from-[#C49A5B] to-[#D4AE72] text-[#0B1D16] font-bold py-3 text-sm"
           >
-            Get Price List (From AED 1.9M)
+            Get Price List (From AED 2M)
           </button>
         </div>
       )}
@@ -227,7 +227,7 @@ function Hero({ onOpenModal, onLeadSuccess }) {
       <div className="absolute inset-0">
         <Image
           src={IMAGES.heroDesktop}
-          alt="Masaar by Arada forest townhouses and villas in Sharjah"
+          alt="Masaar 3 by Arada forest townhouses and villas in Sharjah (Artist's Impression)"
           fill
           priority
           sizes="100vw"
@@ -235,6 +235,9 @@ function Hero({ onOpenModal, onLeadSuccess }) {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#07140F]/90 via-[#07140F]/55 to-[#07140F]/45" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#07140F] via-transparent to-[#07140F]/45" />
+        <span className="hidden sm:inline-block absolute bottom-4 left-4 z-10 rounded-full bg-black/55 backdrop-blur-sm border border-white/15 px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-white/75">
+          Artist&apos;s Impression
+        </span>
       </div>
 
       <div className="relative z-10 w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -249,7 +252,7 @@ function Hero({ onOpenModal, onLeadSuccess }) {
             >
               <FaTree className="text-[#7FA68F] text-xs" />
               <span className="text-[#DCE8E0] text-[11px] font-semibold tracking-[0.18em] uppercase">
-                Masaar by Arada · Al Suyoh, Sharjah
+                Masaar 3 by Arada · Al Ruwaidat Suburb, Sharjah
               </span>
             </motion.div>
 
@@ -259,8 +262,10 @@ function Hero({ onOpenModal, onLeadSuccess }) {
               transition={{ duration: 0.7, delay: 0.08 }}
               className="masaar-hero-title mb-4"
             >
-              Sanctuary in the Forest.{" "}
-              <span className="text-[#C49A5B] block sm:inline">From AED 1.9M.</span>
+              Masaar 3 by Arada &ndash;{" "}
+              <span className="text-[#C49A5B]">
+                Luxury Townhouses &amp; Villas for Sale in Sharjah
+              </span>
             </motion.h1>
 
             <motion.p
@@ -269,8 +274,9 @@ function Hero({ onOpenModal, onLeadSuccess }) {
               transition={{ duration: 0.7, delay: 0.16 }}
               className="text-white/80 text-base sm:text-lg max-w-xl leading-relaxed mb-6"
             >
-              Discover 2, 3 &amp; 4-bedroom townhouses and 4 &amp; 5-bedroom standalone forest villas nestled among{" "}
-              <strong className="text-white font-semibold">50,000+ trees</strong>, a swimmable forest lagoon, and smart-home luxury — just 20 minutes from Dubai.
+              Discover 2, 3 &amp; 4-bedroom townhouses and 4 &amp; 5-bedroom standalone forest villas starting from{" "}
+              <strong className="text-[#C49A5B] font-semibold">AED 2M</strong>, nestled among{" "}
+              <strong className="text-white font-semibold">100,000+ trees</strong> with a swimmable forest lagoon and smart-home luxury in Sharjah.
             </motion.p>
 
             {/* 4 Key Stats Grid */}
@@ -311,7 +317,7 @@ function Hero({ onOpenModal, onLeadSuccess }) {
                 type="button"
                 onClick={() =>
                   onOpenModal({
-                    title: "Download Masaar Brochure & Floor Plans",
+                    title: "Download Masaar 3 Brochure & Floor Plans",
                     document: "Brochure & Floor Plans",
                     submitLabel: "Send Brochure & Floor Plans",
                   })
@@ -341,7 +347,7 @@ function Hero({ onOpenModal, onLeadSuccess }) {
             <div className="flex items-center justify-between gap-2 mb-2">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#4ADE80]">
                 <span className="w-2 h-2 rounded-full bg-[#4ADE80] animate-pulse" />
-                Latest Release · 40/60 Plan
+                Masaar 3 · 30/70 Plan
               </span>
               <span className="rounded-full bg-[#C49A5B]/15 border border-[#C49A5B]/30 px-2.5 py-0.5 text-[11px] font-semibold text-[#C49A5B]">
                 5% Booking
@@ -351,7 +357,7 @@ function Hero({ onOpenModal, onLeadSuccess }) {
               Get Live Inventory &amp; Prices
             </h2>
             <p className="text-white/75 text-xs sm:text-sm mb-5">
-              Receive the official AED 1.9M+ unit price sheet, floor plans &amp; priority booking access.
+              Receive the official AED 2M+ unit price sheet, floor plans &amp; priority booking access for Masaar 3.
             </p>
             <MasaarForm
               theme="dark"
@@ -422,6 +428,9 @@ function ResidencesSection({ onOpenModal, unlocked }) {
                 <span className="absolute top-3.5 left-3.5 rounded-full bg-[#0B1D16]/90 backdrop-blur-md text-[#C49A5B] px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
                   {unit.badge}
                 </span>
+                <span className="absolute top-3.5 right-3.5 rounded-full bg-black/55 backdrop-blur-sm border border-white/15 text-white/80 px-2.5 py-0.5 text-[10px] font-medium">
+                  Artist&apos;s Impression
+                </span>
                 <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between text-white">
                   <div>
                     <p className="text-[11px] text-white/75 uppercase tracking-wider mb-0">Built-up Area</p>
@@ -483,12 +492,12 @@ function ResidencesSection({ onOpenModal, unlocked }) {
                   Full Inventory &amp; Corner Plot Sheet
                 </h3>
                 <p className="text-xs sm:text-sm text-white/75 leading-relaxed mb-5">
-                  Need specific plot orientations, forest-spine facing townhouses, or side-by-side ROI projections? Receive the complete live availability sheet from AED 1.9M.
+                  Need specific plot orientations, forest-spine facing townhouses, or side-by-side ROI projections? Receive the complete live availability sheet for Masaar 3 from AED 2M.
                 </p>
                 <ul className="space-y-2.5 mb-6">
                   {[
                     "Unit-by-unit floor area & plot specs",
-                    "Phase handover schedule & DLD fee guide",
+                    "Phase handover schedule & Sharjah registration (SRERD) fees",
                     "Priority allocation before public release",
                   ].map((item) => (
                     <li key={item} className="flex items-center gap-2 text-xs text-white/85">
@@ -503,8 +512,8 @@ function ResidencesSection({ onOpenModal, unlocked }) {
                 type="button"
                 onClick={() =>
                   onOpenModal({
-                    title: "Download Full Masaar Inventory & Price Sheet",
-                    document: "Complete Unit Inventory & Price List",
+                    title: "Download Full Masaar 3 Inventory & Price Sheet",
+                    document: "Complete Masaar 3 Unit Inventory & Price List",
                     submitLabel: "Send Complete Price List",
                   })
                 }
@@ -516,8 +525,8 @@ function ResidencesSection({ onOpenModal, unlocked }) {
           )}
         </div>
 
-        <p className="text-xs text-[#141A17]/50 mt-6 mb-0 text-center">
-          *2-bedroom townhouses start from AED 1.9M. Exact pricing across clusters varies by plot size, view, and availability.
+        <p className="text-xs text-[#141A17]/55 mt-6 mb-0 text-center">
+          *2-bedroom townhouses at Masaar 3 start from AED 2M. Exact pricing across phases varies by plot size, view, and availability. All architectural images are Artist&apos;s Impressions.
         </p>
       </div>
     </section>
@@ -529,8 +538,8 @@ function PaymentPlanSection({ onOpenModal }) {
   const selectedTier = UNIT_TIERS.find((u) => u.id === selectedTierId) || UNIT_TIERS[0];
 
   const bookingAmt = selectedTier.priceAed * 0.05;
-  const constructionAmt = selectedTier.priceAed * 0.35;
-  const handoverAmt = selectedTier.priceAed * 0.6;
+  const constructionAmt = selectedTier.priceAed * 0.25;
+  const handoverAmt = selectedTier.priceAed * 0.7;
 
   return (
     <section id="payment-plan" className="bg-[#0B1D16] text-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-20">
@@ -538,9 +547,9 @@ function PaymentPlanSection({ onOpenModal }) {
         <div className="grid lg:grid-cols-[1fr_1.05fr] gap-10 lg:gap-14 items-center">
           <div>
             <SectionHeader
-              eyebrow="40 / 60 Payment Plan"
+              eyebrow="30 / 70 Payment Plan"
               title="Own with Just 5% Down Payment"
-              subtitle="Lock in direct developer pricing today with only 5% on booking, spread 35% comfortably during construction, and settle the remaining 60% upon handover or mortgage."
+              subtitle="Lock in direct developer pricing at Masaar 3 today with only 5% on booking, spread 25% comfortably during construction, and settle the remaining 70% upon handover."
               light
             />
 
@@ -601,11 +610,11 @@ function PaymentPlanSection({ onOpenModal }) {
                 <span className="font-bold text-white tabular-nums">{formatAed(bookingAmt)}</span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-white/75">35% During Construction</span>
+                <span className="text-white/75">25% During Construction</span>
                 <span className="font-bold text-white tabular-nums">{formatAed(constructionAmt)}</span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-white/75">60% On Handover (Q4 2028)</span>
+                <span className="text-white/75">70% On Handover</span>
                 <span className="font-bold text-[#4ADE80] tabular-nums">{formatAed(handoverAmt)}</span>
               </div>
             </div>
@@ -616,7 +625,7 @@ function PaymentPlanSection({ onOpenModal }) {
                 onOpenModal({
                   title: `Request Official Payment Schedule (${selectedTier.title})`,
                   unit: selectedTier.title,
-                  document: `40/60 Payment Schedule - ${selectedTier.title}`,
+                  document: `30/70 Payment Schedule - ${selectedTier.title}`,
                   submitLabel: "Send My Payment Schedule",
                 })
               }
@@ -645,8 +654,8 @@ function AmenitiesSection({ onOpenModal }) {
             type="button"
             onClick={() =>
               onOpenModal({
-                title: "Request Masaar Masterplan & Amenities Guide",
-                document: "Masterplan PDF",
+                title: "Request Masaar 3 Masterplan & Amenities Guide",
+                document: "Masaar 3 Masterplan PDF",
                 submitLabel: "Download Masterplan",
               })
             }
@@ -665,13 +674,16 @@ function AmenitiesSection({ onOpenModal }) {
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <Image
                   src={item.image}
-                  alt={item.title}
+                  alt={`${item.title} — Masaar 3 by Arada (Artist's Impression)`}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <span className="absolute top-3.5 left-3.5 rounded-full bg-white/90 backdrop-blur-sm text-[#0B1D16] px-3 py-1 text-[10px] font-bold uppercase tracking-wider">
                   {item.tag}
+                </span>
+                <span className="absolute top-3.5 right-3.5 rounded-full bg-black/55 backdrop-blur-sm border border-white/15 text-white/85 px-2.5 py-0.5 text-[10px] font-medium">
+                  Artist&apos;s Impression
                 </span>
               </div>
               <div className="p-6">
@@ -706,8 +718,8 @@ function GallerySection({ onOpenModal }) {
     <section id="gallery" className="bg-[#F5F3EE] py-16 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-20">
       <div className="max-w-[1320px] mx-auto">
         <SectionHeader
-          eyebrow="Architectural Preview"
-          title="Inside Masaar by Arada"
+          eyebrow="Architectural Preview · Artist's Impressions"
+          title="Inside Masaar 3 by Arada"
           subtitle="Click any render to inspect full-screen architectural details, sunlit interiors, and forested surroundings."
           center
         />
@@ -722,12 +734,15 @@ function GallerySection({ onOpenModal }) {
             >
               <Image
                 src={item.src}
-                alt={item.alt}
+                alt={`${item.alt} (Artist's Impression)`}
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+              <span className="absolute top-3 right-3 rounded-full bg-black/55 backdrop-blur-sm border border-white/15 px-2.5 py-0.5 text-[10px] font-medium text-white/85">
+                Artist&apos;s Impression
+              </span>
               <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-white">
                 <span className="text-sm font-semibold">{item.label}</span>
                 <span className="w-8 h-8 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center group-hover:bg-[#C49A5B] group-hover:text-[#0B1D16] transition-colors">
@@ -745,7 +760,7 @@ function GallerySection({ onOpenModal }) {
               Virtual &amp; On-Site Private Tours
             </p>
             <h3 className="font-[family-name:var(--font-masaar-display)] text-2xl sm:text-3xl font-semibold text-white normal-case mb-1">
-              Want to Tour the Masaar Discovery Centre or Show Villa?
+              Want to Tour the Masaar 3 Discovery Centre or Show Villa?
             </h3>
             <p className="text-sm text-white/70 mb-0">
               Schedule a guided visit in Sharjah or a live 1-on-1 video walkthrough with our specialist.
@@ -755,8 +770,8 @@ function GallerySection({ onOpenModal }) {
             type="button"
             onClick={() =>
               onOpenModal({
-                title: "Book a Private Masaar Tour",
-                document: "Private Viewing / Video Tour",
+                title: "Book a Private Masaar 3 Tour",
+                document: "Masaar 3 Private Viewing / Video Tour",
                 submitLabel: "Book My Tour",
               })
             }
@@ -799,6 +814,9 @@ function GallerySection({ onOpenModal }) {
               sizes="100vw"
               className="object-contain"
             />
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/70 border border-white/15 px-4 py-1 text-xs text-white/85 whitespace-nowrap">
+              {GALLERY_ITEMS[lightboxIdx].label} · Artist&apos;s Impression
+            </div>
           </div>
           <button
             type="button"
@@ -824,8 +842,8 @@ function LocationSection({ onOpenModal }) {
         <div>
           <SectionHeader
             eyebrow="Strategic Connectivity"
-            title="Al Suyoh, Sharjah — 20 Minutes to Dubai"
-            subtitle="Positioned directly on Emirates Road (E611) and Khorfakkan Road, Masaar combines woodland calm with immediate access to both Sharjah and Dubai hubs."
+            title="Al Ruwaidat Suburb, Sharjah"
+            subtitle="Positioned near Tilal City with direct access to Emirates Road (E611) and Khorfakkan Road, Masaar 3 connects woodland serenity with Sharjah's key retail, education, and aviation hubs."
           />
 
           <div className="grid sm:grid-cols-2 gap-4 mt-8 mb-8">
@@ -859,18 +877,18 @@ function LocationSection({ onOpenModal }) {
         <div className="relative rounded-3xl overflow-hidden border border-[#141A17]/15 bg-[#EAE6DC] shadow-lg h-[380px] sm:h-[440px]">
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 text-[#141A17]/75">
             <FaMapMarkerAlt className="text-3xl text-[#2E5E48] mb-2" />
-            <p className="font-semibold text-sm text-[#141A17] mb-1">Masaar by Arada · Al Suyoh, Sharjah</p>
-            <p className="text-xs text-[#141A17]/60">Emirates Road (E611) &amp; Khorfakkan Road</p>
+            <p className="font-semibold text-sm text-[#141A17] mb-1">Masaar 3 by Arada · Al Ruwaidat Suburb, Sharjah</p>
+            <p className="text-xs text-[#141A17]/60">Near Tilal City · Emirates Road (E611)</p>
           </div>
           <iframe
-            title="Masaar by Arada Location Map"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14431.910342786421!2d55.62980179819104!3d25.271339436328446!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ef58d000eb7552b%3A0x55ad30debbb245bf!2sMasaar%202!5e0!3m2!1sen!2sae!4v1740478155930!5m2!1sen!2sae"
+            title="Masaar 3 by Arada Location Map"
+            src="https://maps.google.com/maps?q=Masaar%20by%20Arada%2C%20Al%20Ruwaidat%2C%20Sharjah&t=&z=13&ie=UTF8&iwloc=&output=embed"
             className="relative z-10 w-full h-full border-0"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
           <a
-            href="https://maps.google.com/?q=Masaar+by+Arada+Sharjah"
+            href="https://maps.google.com/?q=Masaar+3+by+Arada+Al+Ruwaidat+Sharjah"
             target="_blank"
             rel="noopener noreferrer"
             className="absolute bottom-3.5 right-3.5 z-20 inline-flex items-center gap-1.5 rounded-full bg-white/95 hover:bg-white text-[#0B1D16] border border-[#141A17]/15 px-3.5 py-1.5 text-xs font-semibold shadow-md transition-colors"
@@ -892,7 +910,7 @@ function FaqSection() {
         <SectionHeader
           eyebrow="Buyer & Investor FAQ"
           title="Frequently Asked Questions"
-          subtitle="Clear answers on Masaar pricing, 40/60 payment terms, freehold ownership, and UAE Golden Visa eligibility."
+          subtitle="Clear answers on Masaar 3 location, property types, pricing, handover schedule, and buyer ownership options in Sharjah."
           center
         />
 
@@ -934,7 +952,7 @@ function ContactSection({ onLeadSuccess }) {
   return (
     <section id="contact" className="relative bg-[#07140F] text-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden scroll-mt-20">
       <Image
-        src={IMAGES.main3}
+        src={IMAGES.contactBackdrop}
         alt=""
         fill
         sizes="100vw"
@@ -948,10 +966,10 @@ function ContactSection({ onLeadSuccess }) {
             Priority Registration
           </p>
           <h2 className="masaar-section-title text-white mb-4">
-            Reserve Your Masaar Home at Direct Launch Pricing
+            Reserve Your Masaar 3 Home at Direct Launch Pricing
           </h2>
           <p className="text-white/75 text-sm sm:text-base leading-relaxed mb-7 max-w-lg">
-            Speak directly with a DNK Real Estate Arada specialist for live inventory, corner-plot availability, floor plans, and 40/60 payment projections.
+            Speak directly with a DNK Real Estate Arada specialist for live inventory, corner-plot availability, floor plans, and 30/70 payment projections.
           </p>
 
           <ul className="space-y-3 text-sm text-white/85 mb-8">
@@ -959,7 +977,7 @@ function ContactSection({ onLeadSuccess }) {
               "Direct developer allocation with 0% brokerage fee",
               "Instant WhatsApp delivery of floor plans & brochures",
               "End-to-end UAE mortgage & 10-Year Golden Visa assistance",
-              "Complimentary private tour of Masaar Discovery Centre",
+              "Complimentary private tour of Masaar 3 Discovery Centre",
             ].map((point) => (
               <li key={point} className="flex items-center gap-2.5">
                 <FaCheckCircle className="text-[#4ADE80] flex-shrink-0" />
@@ -990,7 +1008,7 @@ function ContactSection({ onLeadSuccess }) {
         <div className="rounded-3xl border border-[#C49A5B]/30 bg-[#0B1D16]/95 p-6 sm:p-8 shadow-2xl">
           <MasaarForm
             theme="dark"
-            defaultDocument="Full Masaar Brochure, Floor Plans & Price Sheet"
+            defaultDocument="Full Masaar 3 Brochure, Floor Plans & Price Sheet"
             submitLabel="Request Official Brochure & Prices"
             onSuccess={onLeadSuccess}
           />
@@ -1030,7 +1048,7 @@ function Footer() {
               </div>
             </div>
             <p className="text-white/55 text-sm leading-relaxed max-w-sm mb-5">
-              Arada&apos;s flagship forested master community in Al Suyoh, Sharjah — 2 to 5-bedroom townhouses and standalone villas connected by 50,000+ trees.
+              Arada&apos;s flagship forested master community — Masaar 3 in Al Ruwaidat Suburb, Sharjah — featuring 2 to 5-bedroom townhouses and standalone villas connected by 100,000+ trees.
             </p>
             <div className="flex items-center gap-3">
               {SOCIALS.map(({ Icon, href, label }) => (
@@ -1058,6 +1076,16 @@ function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <Link href="/privacy-policy" className="text-sm text-white/65 hover:text-[#C49A5B] transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms-and-conditions" className="text-sm text-white/65 hover:text-[#C49A5B] transition-colors">
+                  Terms &amp; Conditions
+                </Link>
+              </li>
               <li>
                 <a
                   href="https://www.dnkre.com/"
@@ -1109,8 +1137,18 @@ function Footer() {
           </div>
         </div>
 
-        <div className="pt-7 flex items-center justify-center sm:justify-between gap-4 text-xs text-white/40 md:pr-20">
-          <p className="mb-0 whitespace-nowrap">&copy; {year} DNK Real Estate. All rights reserved.</p>
+        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40 md:pr-20">
+          <p className="mb-0 text-center sm:text-left">
+            &copy; {year} DNK Real Estate. All rights reserved. All illustrative renders are Artist&apos;s Impressions.
+          </p>
+          <div className="flex items-center gap-4">
+            <Link href="/privacy-policy" className="hover:text-[#C49A5B] transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/terms-and-conditions" className="hover:text-[#C49A5B] transition-colors">
+              Terms &amp; Conditions
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
@@ -1162,14 +1200,14 @@ function StickyMobileBar({ onOpenModal }) {
           type="button"
           onClick={() =>
             onOpenModal({
-              title: "Get Masaar Price List (From AED 1.9M)",
+              title: "Get Masaar 3 Price List (From AED 2M)",
               document: "Price List & Floor Plans",
               submitLabel: "Get Prices & Floor Plans",
             })
           }
           className="flex-1 rounded-xl bg-gradient-to-r from-[#C49A5B] to-[#D4AE72] text-[#0B1D16] font-bold py-3 text-xs uppercase tracking-wider"
         >
-          Get Prices · From AED 1.9M
+          Get Prices · From AED 2M
         </button>
       </div>
     </div>
@@ -1214,13 +1252,13 @@ function Modal({ context, onClose, onLeadSuccess }) {
         </button>
 
         <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#2E5E48] mb-1 pr-10">
-          Masaar by Arada · From AED 1.9M
+          Masaar 3 by Arada · From AED 2M
         </p>
         <h3 className="masaar-card-title text-[#141A17] mb-1.5 pr-8">
           {context.title || "Register Your Interest"}
         </h3>
         <p className="text-xs text-[#141A17]/65 mb-5">
-          Enter your details to receive verified floor plans, availability, and 40/60 payment terms.
+          Enter your details to receive verified floor plans, availability, and 30/70 payment terms.
         </p>
 
         <MasaarForm
