@@ -43,7 +43,7 @@ export const metadata = {
         url: IMAGES.heroDesktop,
         width: 1200,
         height: 630,
-        alt: "Masaar 3 by Arada forested townhouse and villa community in Sharjah (Artist's Impression)",
+        alt: "Masaar 3 by Arada forested townhouse and villa community in Sharjah",
       },
     ],
   },
