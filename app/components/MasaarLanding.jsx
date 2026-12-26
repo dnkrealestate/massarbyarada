@@ -356,6 +356,7 @@ function Hero({ onOpenModal, onLeadSuccess }) {
               Receive the official AED 2M+ unit price sheet, floor plans &amp; priority booking access for Masaar 3.
             </p>
             <MasaarForm
+              idPrefix="hero-form"
               theme="dark"
               compact
               defaultDocument="Live Price List & Floor Plans"
@@ -1002,6 +1003,7 @@ function ContactSection({ onLeadSuccess }) {
 
         <div className="rounded-3xl border border-[#C49A5B]/30 bg-[#0B1D16]/95 p-6 sm:p-8 shadow-2xl">
           <MasaarForm
+            idPrefix="contact-form"
             theme="dark"
             defaultDocument="Full Masaar 3 Brochure, Floor Plans & Price Sheet"
             submitLabel="Request Official Brochure & Prices"
@@ -1247,6 +1249,7 @@ function Modal({ context, onClose, onLeadSuccess }) {
         </p>
 
         <MasaarForm
+          idPrefix="modal-form"
           theme="light"
           compact
           defaultUnit={context.unit || ""}

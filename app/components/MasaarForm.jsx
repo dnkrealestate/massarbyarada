@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useId, useState } from "react";
+import React, { useState } from "react";
 import { FaWhatsapp, FaLock } from "react-icons/fa";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
@@ -28,8 +28,10 @@ export default function MasaarForm({
   defaultDocument = "",
   submitLabel = "Get Official Price List & Floor Plans",
   onSuccess,
+  idPrefix = "masaar-form",
 }) {
-  const uid = useId();
+  // Fixed per-form prefix (not useId) so server and client ids always match.
+  const uid = idPrefix;
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
@@ -362,6 +364,14 @@ export default function MasaarForm({
           Terms &amp; Conditions
         </a>
         .
+      </p>
+
+      <p
+        className={`text-[11.5px] leading-snug font-bold mb-0 ${
+          isLight ? "text-[#141A17]/80" : "text-white/85"
+        }`}
+      >
+        For home buyers and investors only. We are unable to assist brokers or agents through this form.
       </p>
     </form>
   );
